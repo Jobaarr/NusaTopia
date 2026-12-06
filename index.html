@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NusaTopia — Growtopia Style on Roblox</title>
+  <link rel="icon" type="image/png" href="logo-nusatopia.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gt-sky: #49b6ff;
-      --gt-sky-dark: #2589d8;
       --gt-panel: #1b4b7a;
       --gt-panel-light: #2b6ca3;
       --gt-wood: #6b3e1e;
@@ -34,15 +33,11 @@
       font-size: 21px;
       color: var(--gt-text);
       background:
-        linear-gradient(180deg, rgba(16, 48, 82, 0.78) 0%, rgba(14, 34, 56, 0.94) 100%),
-        url('img/banner-nusatopia.png') center/cover fixed no-repeat;
+        linear-gradient(180deg, rgba(16, 48, 82, 0.75) 0%, rgba(14, 34, 56, 0.92) 100%),
+        url('banner-nusatopia.png') center/cover fixed no-repeat;
       background-color: #132d4a;
       min-height: 100vh;
       line-height: 1.35;
-    }
-
-    .pixel-font {
-      font-family: 'Press Start 2P', monospace;
     }
 
     .container {
@@ -51,7 +46,6 @@
       padding: 24px 16px 56px;
     }
 
-    /* Kotak dialog bergaya Growtopia */
     .gt-box {
       background: linear-gradient(180deg, var(--gt-panel-light) 0%, var(--gt-panel) 100%);
       border: 3px solid var(--gt-border);
@@ -71,10 +65,6 @@
       border-radius: 4px;
       padding: 10px 14px;
       margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .gt-header-bar h2 {
@@ -84,7 +74,6 @@
       text-shadow: 2px 2px 0 var(--gt-wood-dark);
     }
 
-    /* Hero Section */
     .hero {
       text-align: center;
       padding: 28px 20px;
@@ -158,7 +147,6 @@
       background: linear-gradient(180deg, #5865f2 0%, #3c47c4 100%);
     }
 
-    /* Grid Fitur & Item */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -180,15 +168,15 @@
       margin-bottom: 10px;
     }
 
-    .item-icon {
+    .emoji-icon {
       width: 48px;
       height: 48px;
-      object-fit: contain;
-      image-rendering: pixelated;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
       background: rgba(0, 0, 0, 0.35);
       border: 2px solid rgba(255, 255, 255, 0.2);
       border-radius: 4px;
-      padding: 4px;
       flex-shrink: 0;
     }
 
@@ -214,7 +202,6 @@
       font-size: 20px;
     }
 
-    /* Aturan Singkat */
     .rules-list {
       list-style: none;
       display: grid;
@@ -249,18 +236,16 @@
 </head>
 <body>
   <div class="container">
-    <!-- HERO -->
     <section class="gt-box hero">
       <div class="badge">ROBLOX • EASY-MODE GROWTOPIA</div>
-      <img src="img/logo-nusatopia.png" alt="Logo NusaTopia" class="hero-logo" />
+      <img src="logo-nusatopia.png" alt="Logo NusaTopia" class="hero-logo" />
       <p>
         Rasakan sensasi farming, splicing, dan dunia sandbox ala Growtopia di Roblox dengan fitur
         <strong>Auto Break</strong>, <strong>Auto Place</strong>, dan <strong>Auto Harvest</strong>
         serta nuansa Nusantara.
       </p>
       <div class="btn-group">
-        <!-- Ganti href dengan link Place NusaTopia di Roblox -->
-        <a href="https://www.roblox.com/games/0000000000/NusaTopia" target="_blank" rel="noopener" class="gt-btn btn-play">
+        <a href="https://www.roblox.com/games/112073903677969/NusaTopia" target="_blank" rel="noopener" class="gt-btn btn-play">
           ▶ PLAY ON ROBLOX
         </a>
         <a href="https://discord.gg/xm2TDu5V5k" target="_blank" rel="noopener" class="gt-btn btn-discord">
@@ -269,7 +254,6 @@
       </div>
     </section>
 
-    <!-- FITUR UTAMA -->
     <section class="gt-box">
       <div class="gt-header-bar">
         <h2>FITUR UNGGULAN</h2>
@@ -277,7 +261,7 @@
       <div class="grid-3">
         <div class="card">
           <div class="card-top">
-            <img src="img/farming-blast.png" alt="Auto Farming" class="item-icon" />
+            <div class="emoji-icon">🌱</div>
             <div>
               <h3>AUTO FARMING</h3>
             </div>
@@ -287,7 +271,7 @@
 
         <div class="card">
           <div class="card-top">
-            <img src="img/clear-blast.png" alt="Blast & World Tools" class="item-icon" />
+            <div class="emoji-icon">💥</div>
             <div>
               <h3>BLAST &amp; TOOLS</h3>
             </div>
@@ -297,7 +281,7 @@
 
         <div class="card">
           <div class="card-top">
-            <img src="img/cave-blast.png" alt="Quest & Gacha" class="item-icon" />
+            <div class="emoji-icon">🎁</div>
             <div>
               <h3>QUEST &amp; GACHA</h3>
             </div>
@@ -307,7 +291,6 @@
       </div>
     </section>
 
-    <!-- KATALOG ITEM & GACHA -->
     <section class="gt-box">
       <div class="gt-header-bar">
         <h2>ITEM &amp; GACHA HIGHLIGHTS</h2>
@@ -315,7 +298,7 @@
       <div class="grid-3">
         <div class="card">
           <div class="card-top">
-            <img src="img/magplant.png" alt="Magplant Item" class="item-icon" />
+            <div class="emoji-icon">⚡</div>
             <div>
               <h3>MAGPLANT TIER</h3>
               <span class="rarity">Grand Prize</span>
@@ -326,7 +309,7 @@
 
         <div class="card">
           <div class="card-top">
-            <img src="img/harvester.png" alt="Harvester Item" class="item-icon" />
+            <div class="emoji-icon">🌾</div>
             <div>
               <h3>HARVESTER &amp; FIST</h3>
               <span class="rarity">Rare</span>
@@ -337,7 +320,7 @@
 
         <div class="card">
           <div class="card-top">
-            <img src="img/lock.png" alt="Currency & Locks" class="item-icon" />
+            <div class="emoji-icon">🔒</div>
             <div>
               <h3>LOCKS &amp; SEEDS</h3>
               <span class="rarity">Common — Rare</span>
@@ -348,7 +331,6 @@
       </div>
     </section>
 
-    <!-- ATURAN SINGKAT -->
     <section class="gt-box">
       <div class="gt-header-bar">
         <h2>ATURAN KOMUNITAS</h2>
