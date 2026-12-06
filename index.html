@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaTopia — Growtopia Style on Roblox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gt-sky: #49b6ff;
+      --gt-sky-dark: #2589d8;
+      --gt-panel: #1b4b7a;
+      --gt-panel-light: #2b6ca3;
+      --gt-wood: #6b3e1e;
+      --gt-wood-dark: #43240f;
+      --gt-gold: #ffd43b;
+      --gt-green: #4cd964;
+      --gt-green-dark: #289c3b;
+      --gt-border: #0e2238;
+      --gt-text: #ffffff;
+      --gt-muted: #cbe7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'VT323', monospace;
+      font-size: 21px;
+      color: var(--gt-text);
+      background:
+        linear-gradient(180deg, rgba(16, 48, 82, 0.78) 0%, rgba(14, 34, 56, 0.94) 100%),
+        url('img/banner-nusatopia.png') center/cover fixed no-repeat;
+      background-color: #132d4a;
+      min-height: 100vh;
+      line-height: 1.35;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Kotak dialog bergaya Growtopia */
+    .gt-box {
+      background: linear-gradient(180deg, var(--gt-panel-light) 0%, var(--gt-panel) 100%);
+      border: 3px solid var(--gt-border);
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.35),
+        0 6px 0 rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .gt-header-bar {
+      background: linear-gradient(180deg, #7c4924 0%, var(--gt-wood) 100%);
+      border: 3px solid var(--gt-wood-dark);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gt-header-bar h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: var(--gt-gold);
+      text-shadow: 2px 2px 0 var(--gt-wood-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .hero-logo {
+      max-width: 380px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.55));
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gt-wood-dark);
+      border: 2px solid var(--gt-gold);
+      color: var(--gt-gold);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 22px;
+      color: var(--gt-muted);
+      font-size: 23px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .gt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      padding: 14px 20px;
+      border-radius: 5px;
+      border: 3px solid var(--gt-border);
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.3),
+        0 5px 0 rgba(0, 0, 0, 0.45);
+      transition: transform 0.08s ease;
+    }
+
+    .gt-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.2),
+        0 2px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-play {
+      background: linear-gradient(180deg, var(--gt-green) 0%, var(--gt-green-dark) 100%);
+    }
+
+    .btn-discord {
+      background: linear-gradient(180deg, #5865f2 0%, #3c47c4 100%);
+    }
+
+    /* Grid Fitur & Item */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(14, 34, 56, 0.65);
+      border: 2px solid #0d1f33;
+      border-radius: 5px;
+      padding: 16px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-icon {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--gt-gold);
+      margin-bottom: 4px;
+    }
+
+    .rarity {
+      display: inline-block;
+      font-size: 16px;
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: rgba(255, 212, 59, 0.16);
+      color: var(--gt-gold);
+      border: 1px solid rgba(255, 212, 59, 0.4);
+    }
+
+    .card p {
+      color: var(--gt-muted);
+      font-size: 20px;
+    }
+
+    /* Aturan Singkat */
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-list li {
+      background: rgba(14, 34, 56, 0.55);
+      border-left: 4px solid var(--gt-gold);
+      padding: 10px 14px;
+      border-radius: 0 4px 4px 0;
+      font-size: 21px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--gt-muted);
+      font-size: 19px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .gt-header-bar h2 {
+        font-size: 11px;
+      }
+      .gt-btn {
+        width: 100%;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <section class="gt-box hero">
+      <div class="badge">ROBLOX • EASY-MODE GROWTOPIA</div>
+      <img src="img/logo-nusatopia.png" alt="Logo NusaTopia" class="hero-logo" />
+      <p>
+        Rasakan sensasi farming, splicing, dan dunia sandbox ala Growtopia di Roblox dengan fitur
+        <strong>Auto Break</strong>, <strong>Auto Place</strong>, dan <strong>Auto Harvest</strong>
+        serta nuansa Nusantara.
+      </p>
+      <div class="btn-group">
+        <!-- Ganti href dengan link Place NusaTopia di Roblox -->
+        <a href="https://www.roblox.com/games/0000000000/NusaTopia" target="_blank" rel="noopener" class="gt-btn btn-play">
+          ▶ PLAY ON ROBLOX
+        </a>
+        <a href="https://discord.gg/xm2TDu5V5k" target="_blank" rel="noopener" class="gt-btn btn-discord">
+          💬 JOIN DISCORD
+        </a>
+      </div>
+    </section>
+
+    <!-- FITUR UTAMA -->
+    <section class="gt-box">
+      <div class="gt-header-bar">
+        <h2>FITUR UNGGULAN</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top">
+            <img src="img/farming-blast.png" alt="Auto Farming" class="item-icon" />
+            <div>
+              <h3>AUTO FARMING</h3>
+            </div>
+          </div>
+          <p>Auto break, place, dan harvest bikin proses tanam-panen jauh lebih santai dan efisien.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <img src="img/clear-blast.png" alt="Blast & World Tools" class="item-icon" />
+            <div>
+              <h3>BLAST &amp; TOOLS</h3>
+            </div>
+          </div>
+          <p>Bersihkan atau tata world lebih cepat dengan berbagai alat bantu dan item farming.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <img src="img/cave-blast.png" alt="Quest & Gacha" class="item-icon" />
+            <div>
+              <h3>QUEST &amp; GACHA</h3>
+            </div>
+          </div>
+          <p>Selesaikan misi, mancing, dan buka gacha box untuk berburu item langka.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG ITEM & GACHA -->
+    <section class="gt-box">
+      <div class="gt-header-bar">
+        <h2>ITEM &amp; GACHA HIGHLIGHTS</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top">
+            <img src="img/magplant.png" alt="Magplant Item" class="item-icon" />
+            <div>
+              <h3>MAGPLANT TIER</h3>
+              <span class="rarity">Grand Prize</span>
+            </div>
+          </div>
+          <p>Item unggulan untuk membantu otomasi panen/pengambilan hasil di world.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <img src="img/harvester.png" alt="Harvester Item" class="item-icon" />
+            <div>
+              <h3>HARVESTER &amp; FIST</h3>
+              <span class="rarity">Rare</span>
+            </div>
+          </div>
+          <p>Peralatan farming dan mobilitas/break favorit untuk mempercepat progres harian.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <img src="img/lock.png" alt="Currency & Locks" class="item-icon" />
+            <div>
+              <h3>LOCKS &amp; SEEDS</h3>
+              <span class="rarity">Common — Rare</span>
+            </div>
+          </div>
+          <p>Mata uang world, benih splicing, dan item pendukung untuk perdagangan pemain.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATURAN SINGKAT -->
+    <section class="gt-box">
+      <div class="gt-header-bar">
+        <h2>ATURAN KOMUNITAS</h2>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Dilarang RMT:</strong> Jual-beli item/mata uang game dengan uang sungguhan di luar aturan resmi dilarang.</li>
+        <li><strong>No Exploit / Bug Abuse:</strong> Manfaatkan celah sistem secara fair; laporkan bug ke tim developer.</li>
+        <li><strong>Jaga Etika:</strong> Hindari spam, scamming, dan ujaran kebencian di world maupun chat komunitas.</li>
+      </ul>
+    </section>
+
+    <footer>
+      NusaTopia • Dikembangkan oleh Demit Studio
+    </footer>
+  </div>
+</body>
+</html>
